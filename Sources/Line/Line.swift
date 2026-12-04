@@ -2,15 +2,20 @@ public struct Line<Point, Displacement: AdditiveArithmetic> {
     public var point: Point
     public let direction: Displacement
 
-    public enum ValidationError: Swift::Error, Equatable {
-        case zeroDirection
-    }
-
-    public init(point: Point, direction: Displacement) throws(ValidationError) {
+    public init(point: Point, direction: Displacement) throws(Error) {
         guard direction != .zero else { throw .zeroDirection }
         self.point = point
         self.direction = direction
     }
+}
+
+extension Line {
+    public enum Error: Swift::Error, Equatable {
+        case zeroDirection
+    }
+
+    @available(*, deprecated, renamed: "Line.Error")
+    public typealias ValidationError = Error
 }
 
 extension Line {

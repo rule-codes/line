@@ -13,7 +13,7 @@ extension `Point call-site Tests` {
             let line = try Line(point: Point(x: 1, y: 2, z: 3), direction: Vector(x: 0, y: 2, z: 0))
             #expect(line.point == Point(x: 1, y: 2, z: 3))
             #expect(line.direction == Vector(x: 0, y: 2, z: 0))
-            #expect(throws: Line<Point<3, Int>, Vector<3, Int>>.ValidationError.zeroDirection) {
+            #expect(throws: Line<Point<3, Int>, Vector<3, Int>>.Error.zeroDirection) {
                 try Line(point: Point(x: 1, y: 2, z: 3), direction: Vector<3, Int>.zero)
             }
         }

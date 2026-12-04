@@ -7,10 +7,10 @@ enum `Line Tests` {}
 extension `Line Tests` {
     @Suite struct `Line parameterization contracts` {
         @Test func `Zero directions are rejected including negative floating zero`() {
-            #expect(throws: Line<Int, Int>.ValidationError.zeroDirection) {
+            #expect(throws: Line<Int, Int>.Error.zeroDirection) {
                 try Line(point: 1, direction: 0)
             }
-            #expect(throws: Line<Int, Double>.ValidationError.zeroDirection) {
+            #expect(throws: Line<Int, Double>.Error.zeroDirection) {
                 try Line(point: 1, direction: -0.0)
             }
         }
