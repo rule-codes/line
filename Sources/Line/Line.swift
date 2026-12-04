@@ -10,15 +10,6 @@ public struct Line<Point, Displacement: AdditiveArithmetic> {
 }
 
 extension Line {
-    public enum Error: Swift::Error, Equatable {
-        case zeroDirection
-    }
-
-    @available(*, deprecated, renamed: "Line.Error")
-    public typealias ValidationError = Error
-}
-
-extension Line {
     public func anchored(at point: Point) -> Self {
         var result = self
         result.point = point
