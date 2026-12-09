@@ -1,6 +1,6 @@
 # line
 
-Use this package when you need an infinite line through an anchor point with a nonzero direction, over any point and displacement types you bring (for example `Point` and `Vector` from swift-point, wrapped in `Tagged` if you like). Start from `Line<Point, Displacement>`. For a half-line that starts at its anchor, use Ray from swift-ray. For a bounded piece between two points, use Segment from swift-segment.
+Use this package when you need an infinite line through an anchor point with a nonzero direction, over any point and displacement types you bring (for example `Point` and `Vector` from point, wrapped in `Tagged` if you like). Start from `Line<Point, Displacement>`. For a half-line that starts at its anchor, use Ray from ray. For a bounded piece between two points, use Segment from segment.
 
 ## Laws
 
