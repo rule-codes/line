@@ -1,4 +1,4 @@
-public struct Line<Point, Displacement: AdditiveArithmetic> {
+@frozen public struct Line<Point, Displacement: AdditiveArithmetic> {
     public var point: Point
     public let direction: Displacement
 
@@ -21,6 +21,20 @@ extension Line {
         using evaluate: (Point, Displacement, Parameter) throws(Failure) -> Point
     ) throws(Failure) -> Point {
         try evaluate(point, direction, parameter)
+    }
+}
+
+extension Line {
+    public func map<Result, Failure: Swift::Error>(
+        _ transform: (Point) throws(Failure) -> Result
+    ) throws(Failure) -> Line<Result, Displacement> {
+        Line<Result, Displacement>(validated: try transform(point), direction: direction)
+    }
+
+    @usableFromInline
+    init(validated point: Point, direction: Displacement) {
+        self.point = point
+        self.direction = direction
     }
 }
 

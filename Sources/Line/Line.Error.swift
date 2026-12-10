@@ -1,5 +1,5 @@
 extension Line {
-    public enum Error: Swift::Error, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
         case zeroDirection
     }
 }
