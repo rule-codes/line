@@ -6,19 +6,19 @@
     extension Allocations {
         @Test
         func `Line anchored`() throws {
-            let line = try #require(try? Line<Int, Int>(point: 0, direction: 1))
+            let line = try Line<Int, Int>(point: 0, direction: 1)
             Self.record("Line.anchored(at:)", expected: 0) { Benchmark.consume(line.anchored(at: 5)) }
         }
 
         @Test
         func `Line map`() throws {
-            let line = try #require(try? Line<Int, Int>(point: 0, direction: 1))
+            let line = try Line<Int, Int>(point: 0, direction: 1)
             Self.record("Line.map(_:)", expected: 0) { Benchmark.consume(line.map { $0 + 1 }) }
         }
 
         @Test
         func `Line point at`() throws {
-            let line = try #require(try? Line<Int, Int>(point: 0, direction: 1))
+            let line = try Line<Int, Int>(point: 0, direction: 1)
             Self.record("Line.point(at:using:)", expected: 0) {
                 Benchmark.consume(line.point(at: 3) { point, direction, parameter in point + direction * parameter })
             }
@@ -29,7 +29,9 @@
         @Test
         func `Line init from decoder`() {
             let decoder = Pair.Decoder(point: 2, direction: 1)
-            Self.record("Line.init(from:)", expected: 1) { Benchmark.consume(try? Line<Int, Int>(from: decoder)) }
+            Self.record("Line.init(from:)", expected: 1) {
+                do { Benchmark.consume(try Line<Int, Int>(from: decoder)) } catch {}
+            }
         }
     }
 
