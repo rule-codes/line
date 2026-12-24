@@ -38,7 +38,7 @@
             for index in 0..<N {
                 largest = Swift.max(largest, vector.components[index].magnitude)
             }
-            let reduced = vector.map { $0 / largest }
+            let reduced: Vector<N, Scalar> = vector.map { $0 / largest }
             let length = reduced.length
             return reduced.map { $0 / length }
         }
