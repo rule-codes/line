@@ -2,6 +2,7 @@
     public var point: Point
     public let direction: Displacement
 
+    @inlinable
     public init(point: Point, direction: Displacement) throws(Error) {
         guard direction != .zero else { throw .zeroDirection }
         self.point = point
@@ -10,12 +11,14 @@
 }
 
 extension Line {
+    @inlinable
     public func anchored(at point: Point) -> Self {
         var result = self
         result.point = point
         return result
     }
 
+    @inlinable
     public func point<Parameter, Failure: Swift::Error>(
         at parameter: Parameter,
         using evaluate: (Point, Displacement, Parameter) throws(Failure) -> Point
@@ -25,13 +28,14 @@ extension Line {
 }
 
 extension Line {
+    @inlinable
     public func map<Result, Failure: Swift::Error>(
         _ transform: (Point) throws(Failure) -> Result
     ) throws(Failure) -> Line<Result, Displacement> {
         Line<Result, Displacement>(validated: try transform(point), direction: direction)
     }
 
-    @usableFromInline
+    @inlinable
     init(validated point: Point, direction: Displacement) {
         self.point = point
         self.direction = direction

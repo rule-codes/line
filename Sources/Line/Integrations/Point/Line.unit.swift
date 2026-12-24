@@ -4,6 +4,7 @@
     public import Vector
 
     extension Line {
+        @inlinable
         public func nearest<let N: Int, Scalar: FloatingPoint>(to other: Point) -> Point
         where Point == Point::Point<N, Scalar>, Displacement == Vector<N, Scalar> {
             let unit = Self.unit(direction)
@@ -11,11 +12,13 @@
             return Point::Point(coordinates: point.coordinates + unit.scaled(by: along))
         }
 
+        @inlinable
         public func distance<let N: Int, Scalar: FloatingPoint>(to other: Point) -> Scalar
         where Point == Point::Point<N, Scalar>, Displacement == Vector<N, Scalar> {
             (other.coordinates - nearest(to: other).coordinates).length
         }
 
+        @inlinable
         public func approach<let N: Int, Scalar: FloatingPoint & Magnitude.Scalar>(
             to other: Self,
             within tolerance: Magnitude<Scalar>
@@ -33,6 +36,7 @@
             return .nearest(nearest(to: there), there)
         }
 
+        @inlinable
         static func unit<let N: Int, Scalar: FloatingPoint>(_ vector: Vector<N, Scalar>) -> Vector<N, Scalar> {
             var largest: Scalar = .zero
             for index in 0..<N {
