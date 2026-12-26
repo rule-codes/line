@@ -1,7 +1,6 @@
 public import Line
 
 extension Line {
-    @frozen
     public enum Laws {}
 }
 
