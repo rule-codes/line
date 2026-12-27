@@ -25,7 +25,7 @@
         ) -> Approach where Point == Point::Point<N, Scalar>, Displacement == Vector<N, Scalar> {
             let (first, second) = (Self.unit(direction), Self.unit(other.direction))
             let across = second - first.scaled(by: first.dot(second))
-            guard across.length > 16 * .ulpOfOne else {
+            guard across.length > Scalar(16).ulp else {
                 let beside = other.nearest(to: point)
                 return (beside.coordinates - point.coordinates).length > tolerance.value
                     ? .parallel(point, beside) : .coinciding
@@ -39,7 +39,7 @@
         @inlinable
         static func unit<let N: Int, Scalar: FloatingPoint>(_ vector: Vector<N, Scalar>) -> Vector<N, Scalar> {
             var largest: Scalar = .zero
-            for index in 0..<N {
+            for index in vector.components.indices {
                 largest = Swift.max(largest, vector.components[index].magnitude)
             }
             let reduced: Vector<N, Scalar> = vector.map { $0 / largest }

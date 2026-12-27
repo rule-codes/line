@@ -1,7 +1,10 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Line
+    import Magnitude
+    import Point
     import Testing
+    import Vector
 
     extension Allocations {
         @Test
@@ -21,6 +24,29 @@
             let line = try Line<Int, Int>(point: 0, direction: 1)
             Self.record("Line.point(at:using:)", expected: 0) {
                 Benchmark.consume(line.point(at: 3) { point, direction, parameter in point + direction * parameter })
+            }
+        }
+
+        @Test
+        func `Line nearest point`() throws {
+            let line = try Line(point: Point(x: 1.0, y: 2.0, z: 3.0), direction: Vector(x: 1.0, y: 0.5, z: 2.0))
+            let place = Point(x: 4.0, y: -1.0, z: 0.0)
+            Self.record("Line.nearest(to:)", expected: 0) { Benchmark.consume(line.nearest(to: place)) }
+        }
+
+        @Test
+        func `Line distance`() throws {
+            let line = try Line(point: Point(x: 1.0, y: 2.0, z: 3.0), direction: Vector(x: 1.0, y: 0.5, z: 2.0))
+            let place = Point(x: 4.0, y: -1.0, z: 0.0)
+            Self.record("Line.distance(to:)", expected: 0) { Benchmark.consume(line.distance(to: place)) }
+        }
+
+        @Test
+        func `Line approach`() throws {
+            let line = try Line(point: Point(x: 1.0, y: 2.0, z: 3.0), direction: Vector(x: 1.0, y: 0.5, z: 2.0))
+            let other = try Line(point: Point(x: 0.0, y: 0.0, z: 1.0), direction: Vector(x: 0.0, y: 1.0, z: 0.0))
+            Self.record("Line.approach(to:within:)", expected: 0) {
+                Benchmark.consume(line.approach(to: other, within: .zero))
             }
         }
 

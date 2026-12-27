@@ -131,5 +131,14 @@
             let crossing = Place(x: 2, y: 0, z: 0)
             #expect(first.approach(to: second, within: 0) == .nearest(crossing, crossing))
         }
+
+        @Test func `Directions that differ by at most sixteen units in the last place are parallel`() throws {
+            let first = try Straight(point: Place(x: 0, y: 0, z: 0), direction: Arrow(x: 1, y: 0, z: 0))
+            let limit = 16 * Double.ulpOfOne
+            let within = try Straight(point: Place(x: 0, y: 0, z: 1), direction: Arrow(x: 1, y: limit, z: 0))
+            #expect(first.approach(to: within, within: 0) == .parallel(first.point, within.point))
+            let beyond = try Straight(point: Place(x: 0, y: 0, z: 1), direction: Arrow(x: 1, y: limit.nextUp, z: 0))
+            #expect(first.approach(to: beyond, within: 0) == .nearest(first.point, beyond.point))
+        }
     }
 #endif
