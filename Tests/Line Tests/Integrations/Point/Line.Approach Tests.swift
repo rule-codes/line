@@ -2,35 +2,26 @@
     import Line
     import Magnitude
     import Point
+    import Random
     import Testing
     import Vector
+
+    extension Random.Splitmix64 {
+        fileprivate mutating func arrow(within bound: Double) -> Vector<3, Double> {
+            Vector<3, Double>(InlineArray { _ in Double.random(in: -bound...bound, using: &self) })
+        }
+    }
 
     @Suite struct `Line.Approach Tests` {
         typealias Place = Point::Point<3, Double>
         typealias Arrow = Vector<3, Double>
         typealias Straight = Line<Place, Arrow>
 
-        struct Source: RandomNumberGenerator {
-            var state: UInt64
-
-            mutating func next() -> UInt64 {
-                state &+= 0x9E37_79B9_7F4A_7C15
-                var mixed = state
-                mixed = (mixed ^ (mixed >> 30)) &* 0xBF58_476D_1CE4_E5B9
-                mixed = (mixed ^ (mixed >> 27)) &* 0x94D0_49BB_1331_11EB
-                return mixed ^ (mixed >> 31)
-            }
-
-            mutating func arrow(within bound: Double) -> Arrow {
-                Arrow(InlineArray { _ in Double.random(in: -bound...bound, using: &self) })
-            }
-        }
-
         struct Motion {
             let rows: (Arrow, Arrow, Arrow)
             let shift: Arrow
 
-            init(_ source: inout Source) throws {
+            init(_ source: inout Random.Splitmix64) throws {
                 let first = try source.arrow(within: 1).normalized
                 let second = try first.cross(source.arrow(within: 1)).normalized
                 rows = (first, second, first.cross(second))
@@ -56,7 +47,7 @@
             (first.coordinates - second.coordinates).length < 1e-9
         }
 
-        static func line(_ source: inout Source) throws -> Straight {
+        static func line(_ source: inout Random.Splitmix64) throws -> Straight {
             try Straight(point: Place(coordinates: source.arrow(within: 5)), direction: source.arrow(within: 3))
         }
     }
@@ -64,7 +55,7 @@
     extension `Line.Approach Tests` {
         @Test(arguments: seeds)
         func `The nearest point of a line moves with the line and the point`(seed: UInt64) throws {
-            var source = Source(state: seed)
+            var source = Random.Splitmix64(seed: seed)
             let line = try Self.line(&source)
             let place = Place(coordinates: source.arrow(within: 5))
             let motion = try Motion(&source)
@@ -74,7 +65,7 @@
 
         @Test(arguments: seeds)
         func `No point of the line is nearer than the nearest one`(seed: UInt64) throws {
-            var source = Source(state: seed)
+            var source = Random.Splitmix64(seed: seed)
             let line = try Self.line(&source)
             let place = Place(coordinates: source.arrow(within: 5))
             let least: Double = line.distance(to: place)
@@ -86,7 +77,7 @@
 
         @Test(arguments: seeds)
         func `The nearest points of skew lines move with them and are square to both`(seed: UInt64) throws {
-            var source = Source(state: seed)
+            var source = Random.Splitmix64(seed: seed)
             let (first, second) = (try Self.line(&source), try Self.line(&source))
             let motion = try Motion(&source)
             guard case .nearest(let here, let there) = first.approach(to: second, within: 1e-9) else {
@@ -107,7 +98,7 @@
 
         @Test(arguments: seeds)
         func `Parallel and coinciding lines are told apart, also after a motion`(seed: UInt64) throws {
-            var source = Source(state: seed)
+            var source = Random.Splitmix64(seed: seed)
             let line = try Self.line(&source)
             let motion = try Motion(&source)
             let same = try Straight(

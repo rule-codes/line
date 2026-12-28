@@ -13,6 +13,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/point", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
     ],
     targets: [
         .target(
@@ -37,6 +38,7 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Magnitude", package: "magnitude", condition: .when(traits: ["Point"])),
                 .product(name: "Vector", package: "vector", condition: .when(traits: ["Point"])),
+                .product(name: "Random", package: "random", condition: .when(traits: ["Point"])),
             ]
         ),
     ],
