@@ -4,7 +4,7 @@ Use this package when you need an infinite line through an anchor point with a n
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -16,6 +16,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Line` (library)
 - `Line Test Support` (library)
+
+## Traits
+
+- `Point`
 
 ## Platforms
 
@@ -30,6 +34,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Line
 
 - `Line` (struct)
+- `Line.Approach` (enum)
 - `Line.Error` (enum)
 
 ### Line_Test_Support
